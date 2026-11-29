@@ -2,7 +2,7 @@
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Cauatn/pcom-projeto1/blob/main/projeto1.ipynb)
 
-Implementação, em Python, de modulação e demodulação **AM**, **FM**, **ASK** e **FSK**, com análise no tempo e na frequência, canal com ruído AWGN e comparação de **SNR**, **BER** e **largura de banda**.
+Implementação **apenas em software** (simulação em Python) de modulação e demodulação **AM**, **FM**, **ASK** e **FSK**, com análise no tempo e na frequência, canal com ruído AWGN e comparação de **SNR**, **BER** e **largura de banda**.
 
 ```
 mensagem ──► AM / FM / ASK / FSK ──► canal (+ ruído) ──► demodulador ──► mensagem recuperada
@@ -13,9 +13,8 @@ mensagem ──► AM / FM / ASK / FSK ──► canal (+ ruído) ──► demo
 | Arquivo | Conteúdo |
 |---|---|
 | `projeto1.ipynb` | Notebook com toda a análise, já executado (gráficos e resultados visíveis no GitHub) |
-| `modem.py` | Funções de modulação, demodulação, filtros, ruído, SNR, BER e WAV |
+| `modem.py` | Funções de modulação, demodulação, filtros, ruído, SNR e BER |
 | `figuras/` | Todas as figuras geradas pelo notebook |
-| `audio/` | Sinais AM, FM, ASK e FSK em WAV de 48 kHz, prontos para tocar na placa de som |
 
 ## Como rodar
 
@@ -34,7 +33,7 @@ jupyter notebook projeto1.ipynb  # ou abra o .ipynb no VS Code
 
 | | Valor |
 |---|---|
-| Taxa de amostragem | 48 kHz (placa de som) |
+| Taxa de amostragem | 48 kHz |
 | Mensagem | 0,6·cos(2π·300t) + 0,4·cos(2π·800t), W = 1 kHz |
 | AM | f<sub>c</sub> = 12 kHz, μ = 0,7 |
 | FM | f<sub>c</sub> = 12 kHz, k<sub>f</sub> = 4 kHz (Δf = 4 kHz, β = 4) |
@@ -56,11 +55,3 @@ jupyter notebook projeto1.ipynb  # ou abra o .ipynb no VS Code
 
 ![SNR AM × FM](figuras/11_snr_am_fm.png)
 ![BER](figuras/12_ber.png)
-
-## Experimento com placa de som
-
-1. Ligue a saída de fone na entrada de linha/microfone com um cabo P2/P2 (ou use alto-falante + microfone do celular).
-2. Toque `audio/fsk.wav` e grave a entrada a 48 kHz mono (por exemplo, no Audacity), salvando como `audio/gravado_fsk.wav`.
-3. No notebook (seção 8), rode `receber_fsk("audio/gravado_fsk.wav")`: a mensagem `PCOM` deve aparecer.
-
-Se a placa de som cortar as frequências altas, reduza `fc`, `f0` e `f1` no notebook e gere os arquivos de novo.

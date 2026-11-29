@@ -1,8 +1,7 @@
 """Modulação e demodulação AM, FM, ASK e FSK por software.
 
-Todas as funções trabalham com sinais reais amostrados a `fs` Hz (padrão
-48 kHz, a taxa de uma placa de som comum), de modo que os mesmos sinais
-podem ser tocados pela saída P2 e gravados de volta pela entrada.
+Todas as funções trabalham com sinais reais amostrados a `fs` Hz
+(padrão 48 kHz).
 
 Os filtros são ideais (feitos no domínio da frequência com FFT): isso deixa
 a largura de banda de ruído exatamente igual à banda escolhida e permite
@@ -14,7 +13,6 @@ from __future__ import annotations
 
 import numpy as np
 from scipy import signal
-from scipy.io import wavfile
 from scipy.special import erfc
 
 FS = 48_000  # taxa de amostragem padrão (Hz)
@@ -313,24 +311,3 @@ def ber_teorica(esquema, ebn0_db, coerente=True):
     if coerente:
         return qfunc(np.sqrt(g))
     return 0.5 * np.exp(-g / 2)
-
-
-# ---------------------------------------------------------------------------
-# Placa de som: arquivos WAV
-# ---------------------------------------------------------------------------
-
-def salvar_wav(caminho, x, fs=FS, volume=0.8):
-    """Normaliza e grava como WAV PCM 16 bits (pronto para tocar na saída P2)."""
-    x = np.asarray(x, dtype=float)
-    x = volume * x / np.max(np.abs(x))
-    wavfile.write(caminho, fs, (x * 32767).astype(np.int16))
-
-
-def ler_wav(caminho):
-    """Lê um WAV (por exemplo, gravado da entrada de linha). Retorna (fs, x)."""
-    fs, x = wavfile.read(caminho)
-    if x.ndim > 1:
-        x = x[:, 0]
-    if np.issubdtype(x.dtype, np.integer):
-        x = x / np.iinfo(x.dtype).max
-    return fs, x.astype(float)
