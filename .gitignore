@@ -1,3 +1,7 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+
+# gravações do ESP32 (geradas localmente)
+voz.wav
+transmissao_*.npz

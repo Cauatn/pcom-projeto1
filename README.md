@@ -1,6 +1,6 @@
 # Projeto 1 — AM/FM e modem digital por software (PCOM)
 
-[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Cauatn/pcom-projeto1/blob/main/projeto1.ipynb)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Cauatn/pcom-projeto1/blob/main/pcom.ipynb)
 
 Implementação **apenas em software** (simulação em Python) de modulação e demodulação **AM**, **FM**, **ASK** e **FSK**, com análise no tempo e na frequência, canal com ruído AWGN e comparação de **SNR**, **BER** e **largura de banda**.
 
@@ -12,13 +12,17 @@ mensagem ──► AM / FM / ASK / FSK ──► canal (+ ruído) ──► demo
 
 | Arquivo | Conteúdo |
 |---|---|
-| `projeto1.ipynb` | Notebook com toda a análise, já executado (gráficos e resultados visíveis no GitHub) |
+| `pcom.ipynb` | Notebook principal com toda a análise, já executado (gráficos e resultados visíveis no GitHub) |
 | `modem.py` | Funções de modulação, demodulação, filtros, ruído, SNR e BER |
-| `figuras/` | Todas as figuras geradas pelo notebook |
+| `utils.py` | Gráficos, canal com ruído, simulações e tabelas usados pelos notebooks |
+| `pcom_voz_esp32.ipynb` | Extra (opcional): ESP32 como transmissor AM/FM de voz e o PC como receptor |
+| `esp32/transmissor/` | Firmware ESP-IDF: grava a voz (microfone KY-038, AO no GPIO34), modula em AM ou FM e manda pela USB |
+| `receber_esp32.py` | Recebe a transmissão do ESP32 e salva `transmissao_am.npz` / `transmissao_fm.npz` |
+| `figuras/` | Todas as figuras geradas pelos notebooks |
 
 ## Como rodar
 
-**Google Colab:** clique no botão "Abrir no Colab" acima e use *Ambiente de execução → Executar tudo*. O notebook baixa o `modem.py` sozinho.
+**Google Colab:** clique no botão "Abrir no Colab" acima e use *Ambiente de execução → Executar tudo*. O notebook baixa o `modem.py` e o `utils.py` sozinho.
 
 **Local (VS Code ou Jupyter):**
 
@@ -26,7 +30,7 @@ mensagem ──► AM / FM / ASK / FSK ──► canal (+ ruído) ──► demo
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-jupyter notebook projeto1.ipynb  # ou abra o .ipynb no VS Code
+jupyter notebook pcom.ipynb      # ou abra o .ipynb no VS Code
 ```
 
 ## Parâmetros
